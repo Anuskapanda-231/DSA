@@ -1,11 +1,21 @@
 class Solution {
     public int arrayPairSum(int[] nums) {
-        Arrays.sort(nums);
-        int sum=0;
-        for(int i=0;i<nums.length-1;i+=2){
-            int min = Math.min(nums[i],nums[i+1]);
-            sum+=min;
+        int k=10000;
+
+        int[] countarr = new int[2*k+1];
+
+        for(int i=0;i<nums.length;i++){
+            countarr[nums[i]+k]++;
         }
-        return sum;
+        boolean iseven =true;
+        int max=0;
+        for(int i=0;i<2*k+1;i++){
+            while(countarr[i]>0){
+              max+=(iseven==true?i-k:0);
+              countarr[i]--;
+              iseven =!iseven;
+            }
+        }
+        return max;
     }
 }
