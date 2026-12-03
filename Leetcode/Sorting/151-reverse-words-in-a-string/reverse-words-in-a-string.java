@@ -1,12 +1,30 @@
 class Solution {
     public String reverseWords(String s) {
+     
+     StringBuilder result = new StringBuilder();
+     int i=s.length()-1;
+     while(i>=0){
+         while(i>=0&&s.charAt(i)==' '){
+            i--;
+         }
+         if(i<0){
+            break;
+         }
+         int j=i;
+         while(j>=0 && s.charAt(j)!=' '){
+            j--;
+         }
+         result.append(s.substring(j+1,i+1));
 
-       String trimSt = s.trim();
-       String[] arrSt =trimSt.split("\\s+");
-
-       List<String> listSt = Arrays.asList(arrSt);
-       Collections.reverse(listSt);
-        
-       return String.join(" ",listSt);
+        while(j>=0 && s.charAt(j)==' '){
+            j--;
+         }
+         if(j>=0){
+           result.append(' ');
+         }
+         i=j;
+     }
+     return result.toString();
+      
     }
 }
